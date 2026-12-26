@@ -7,21 +7,45 @@ from .surrogates import network
 
 
 class Space:
-    """Named factors with their ranges; converts to and from the coded scale [-1, 1]."""
+    """Named factors with their ranges; converts to and from the coded scale [-1, 1].
 
-    def __init__(self, **ranges: tuple[float, float]):
+    Space(temperature=(20, 60), dose=(0.01, 10, "log")): doses, concentrations and times often act
+    by their logarithm. The middle of a logarithmic range is the geometric mean, here 0.32.
+    """
+
+    def __init__(self, **ranges: tuple):
         self.names = list(ranges)
-        self.lo, self.hi = np.array(list(ranges.values()), float).T
-        if np.any(self.hi <= self.lo):
+        kind = [r[2] if len(r) > 2 else "linear" for r in ranges.values()]
+        if set(kind) - {"linear", "log"}:
+            raise ValueError("a scale is 'linear' or 'log'")
+        self.log = np.array([k == "log" for k in kind])
+        lo, hi = np.array([r[:2] for r in ranges.values()], float).T
+        if np.any(hi <= lo):
             raise ValueError("every range needs a lower and a higher limit")
+        if np.any(lo[self.log] <= 0):
+            raise ValueError("a logarithmic range must start above 0")
+        self.lo, self.hi = self._scale(lo), self._scale(hi)
+
+    def _scale(self, X) -> np.ndarray:
+        X = np.array(X, float)
+        X[..., self.log] = np.log(X[..., self.log])
+        return X
 
     def code(self, runs) -> np.ndarray:
         if len(runs) and isinstance(runs[0], dict):
             runs = [[r[n] for n in self.names] for r in runs]
-        return 2 * (np.asarray(runs, float) - self.lo) / (self.hi - self.lo) - 1
+        X = np.asarray(runs, float)
+        for j in np.flatnonzero(self.log):
+            if np.any(X[..., j] <= 0):
+                raise ValueError(f"{self.names[j]} is on a logarithmic scale and must be above 0")
+        Z = 2 * (self._scale(X) - self.lo) / (self.hi - self.lo) - 1
+        for j in np.flatnonzero((np.abs(Z) > 1 + 1e-9).reshape(-1, len(self.names)).any(0)):
+            raise ValueError(f"a run lies outside the range of {self.names[j]}: widen the range")
+        return np.clip(Z, -1, 1)
 
     def decode(self, Z) -> list[dict[str, float]]:
         X = self.lo + (np.asarray(Z) + 1) / 2 * (self.hi - self.lo)
+        X[..., self.log] = np.exp(X[..., self.log])
         return [dict(zip(self.names, map(float, x))) for x in X]
 
 
