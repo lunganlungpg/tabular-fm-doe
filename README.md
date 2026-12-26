@@ -22,7 +22,7 @@ python examples/run.py      # rebuilds results/ and assets/, about 8 minutes
 import numpy as np
 import priorfit as P
 
-space = P.Space(temperature=(20, 60), ph=(5, 8))
+space = P.Space(temperature=(20, 60), ph=(5, 8))  # a dose: dose=(0.01, 10, "log")
 runs = [(25, 5.5), (55, 5.5), (25, 7.5), (55, 7.5), (40, 6.5), (40, 6.5)]
 X = space.code(runs)
 y = np.array([61.0, 70.2, 64.5, 66.0, 78.1, 77.2])

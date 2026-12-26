@@ -170,3 +170,32 @@ def test_the_prior_of_the_average_matches_the_training_prior():
     theirs = {k: np.asarray(v) for k, v in prior.hyper(jax.random.key(1), 3, 20000).items()}
     for k in theirs:
         assert np.mean(ours[k]) == pytest.approx(np.mean(theirs[k]), abs=0.03)
+
+
+def test_logarithmic_factors():
+    s = P.Space(t=(20, 60), dose=(0.01, 10, "log"))
+    runs = [(20, 0.01), (40, 10**-0.5), (60, 10)]
+    assert np.allclose(s.code(runs), [[-1, -1], [0, 0], [1, 1]])
+    back = s.decode(s.code(runs))
+    assert np.allclose([list(r.values()) for r in back], runs)
+    assert np.allclose(s.code([{"dose": 0.1, "t": 50}]), [[0.5, -1 / 3]])
+    for bad in (dict(dose=(0, 10, "log")), dict(dose=(1, 10, "square"))):
+        with pytest.raises(ValueError):
+            P.Space(**bad)
+
+
+def test_a_dose_response_is_easier_on_the_log_scale():
+    """An S-shaped response over three powers of ten, 9 runs, new doses."""
+    truth = lambda d: 1 / (1 + (0.3 / d) ** 1.2)  # noqa: E731
+    dose, new = np.geomspace(0.01, 10, 9), np.geomspace(0.012, 9, 60)
+    error = []
+    for scale in ("linear", "log"):
+        s = P.Space(dose=(0.01, 10, scale))
+        m = P.network(s.code(dose[:, None]), truth(dose), s.code(new[:, None]))[0].mean
+        error.append(np.sqrt(np.mean((m - truth(new)) ** 2)))
+    assert error[1] < 0.5 * error[0]
+
+
+def test_a_run_outside_the_range_is_named():
+    with pytest.raises(ValueError, match="range of ph"):
+        P.Space(t=(20, 60), ph=(5, 8)).code([(30, 6), (30, 8.4)])
