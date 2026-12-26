@@ -1,0 +1,17 @@
+function,method,start,after_5,after_10,after_15
+Branin,network,0.165,0.0562,0.0179,0.0132
+Branin,gp_penalised,0.165,0.0319,0.0172,0.00898
+Branin,gp_likelihood,0.165,0.0231,0.0147,0.0129
+Branin,random,0.165,0.105,0.0513,0.0439
+Camel,network,0.729,0.309,0.171,0.0621
+Camel,gp_penalised,0.729,0.546,0.135,0.0466
+Camel,gp_likelihood,0.729,0.282,0.0677,0.0311
+Camel,random,0.729,0.433,0.308,0.233
+Hartmann 3,network,1.94,0.936,0.453,0.245
+Hartmann 3,gp_penalised,1.94,1.12,0.147,0.0533
+Hartmann 3,gp_likelihood,1.94,0.662,0.0862,0.0271
+Hartmann 3,random,1.94,1.13,0.863,0.657
+Hartmann 6,network,5.64,5.31,3.59,3.16
+Hartmann 6,gp_penalised,5.64,5.24,4.9,4.21
+Hartmann 6,gp_likelihood,5.64,5.17,4.1,2.87
+Hartmann 6,random,5.64,5.31,4.46,4.46

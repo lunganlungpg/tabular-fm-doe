@@ -1,0 +1,31 @@
+function,method,rmse,log_density,log_density_median,coverage_90,milliseconds
+Branin,network,0.4831,-0.4988,-0.3705,0.8855,35.67
+Branin,gp_average,0.486,-0.61,-0.3616,0.8506,501.3
+Branin,gp_penalised,0.4646,-0.8342,-0.4486,0.7728,12.83
+Branin,gp_likelihood,0.4973,-1.835,-0.8564,0.7389,18.7
+Branin,quadratic,0.7517,-1.252,-1.131,0.8589,0.6571
+Camel,network,0.596,-0.8028,-0.7524,0.8982,35.63
+Camel,gp_average,0.632,-0.8899,-0.7871,0.8501,503.3
+Camel,gp_penalised,0.6094,-1.224,-0.7927,0.7268,13.05
+Camel,gp_likelihood,0.6298,-2.072,-1.019,0.7155,20.24
+Camel,quadratic,0.7694,-1.238,-0.9825,0.8616,0.6079
+Ishigami,network,0.9663,-1.438,-1.366,0.8583,35.47
+Ishigami,gp_average,0.9051,-1.505,-1.281,0.8349,616.2
+Ishigami,gp_penalised,0.9577,-2.347,-1.726,0.6837,14.12
+Ishigami,gp_likelihood,0.9474,-5.159,-2.168,0.6338,25.23
+Ishigami,quadratic,1.077,-1.811,-1.532,0.8201,0.7418
+Hartmann 3,network,0.6583,-0.8109,-0.7143,0.8708,35.77
+Hartmann 3,gp_average,0.633,-1.083,-0.863,0.8307,612.6
+Hartmann 3,gp_penalised,0.6266,-1.71,-1.144,0.7569,13.9
+Hartmann 3,gp_likelihood,0.6565,-4.021,-1.853,0.6797,22.45
+Hartmann 3,quadratic,0.8872,-1.917,-1.355,0.8127,0.9155
+Circuit,network,0.2997,-0.2037,0.04606,0.9051,60.59
+Circuit,gp_average,0.2523,-0.1124,0.06974,0.8831,1209
+Circuit,gp_penalised,0.2689,-0.2486,0.04862,0.8548,14.09
+Circuit,gp_likelihood,0.3168,-2.874,-0.8339,0.5925,28.62
+Circuit,quadratic,0.4847,-2.023,-1.351,0.6281,4.635
+Hartmann 6,network,0.9725,-1.162,-0.9736,0.8603,61.05
+Hartmann 6,gp_average,0.9896,-1.899,-1.485,0.8476,1214
+Hartmann 6,gp_penalised,1.071,-3.374,-2.672,0.6968,16.64
+Hartmann 6,gp_likelihood,1.151,-6.529,-4.721,0.5827,34.81
+Hartmann 6,quadratic,1.186,-4.515,-2.653,0.6431,2.488
