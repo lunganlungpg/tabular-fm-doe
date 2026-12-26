@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabular-fm-doe"
+version = "0.1.0"
+description = "A pre-trained surrogate for experiments with few runs"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Lunganlung P. G." }]
+license = "MIT"
+keywords = ["prior-fitted network", "in-context learning", "Bayesian optimisation", "small data", "response surface", "Gaussian process"]
+dependencies = ["numpy>=2.0", "scipy>=1.14"]
+
+[project.optional-dependencies]
+train = ["jax>=0.6"]
+dev = ["pytest>=8", "ruff==0.17.8", "matplotlib>=3.9", "jax>=0.6"]
+
+[project.urls]
+Homepage = "https://lunganlungpg.github.io/tabular-fm-doe/"
+Source = "https://github.com/lunganlungpg/tabular-fm-doe"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+priorfit = ["weights.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["results", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+ignore = ["B905", "E501", "E741"]
